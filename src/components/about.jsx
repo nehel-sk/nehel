@@ -1,6 +1,8 @@
 import {BriefcaseBusiness, Atom, MapPin} from 'lucide-react'
 import { FaReact } from "react-icons/fa";
 import './about.css'
+import profile from '../assets/profile.png'
+
 
 const About = ()=>{
 
@@ -53,7 +55,7 @@ const About = ()=>{
                     <div className="photo-blob"></div>
                     <div className="photo-orbit"></div>
                     <div className="photo-dots"></div>
-                    <img src="profile.png" alt="Nehel Sunny" />
+                    <img src={profile} alt="Nehel Sunny" />
                 </div>
             </section>
         
