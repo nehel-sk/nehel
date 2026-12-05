@@ -53,7 +53,7 @@ const About = ()=>{
                     <div className="photo-blob"></div>
                     <div className="photo-orbit"></div>
                     <div className="photo-dots"></div>
-                    <img src="/profile.png" alt="Nehel Sunny" />
+                    <img src="profile.png" alt="Nehel Sunny" />
                 </div>
             </section>
         
