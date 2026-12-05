@@ -1,0 +1,231 @@
+.contact-container {
+  display: grid;
+  /* grid-template-rows: 0.5fr 1.5fr; */
+  grid-template-rows: auto auto; ;
+  align-items: center;
+  gap: 5px;
+  padding: 80px 10%;
+ 
+}
+
+.contact-intro{
+  width: 100%;
+  display: flex;
+  flex-direction: column ;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact .header{
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #172033;
+  margin-bottom: 28px;
+}
+
+.contact span{
+  color: #2563eb;
+}
+
+.contact .title{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #2563eb;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+.contact .title span{
+  width: 55px;
+  height: 4px;
+  background: #2563eb;
+}
+
+.contact-intro .description p{
+  font-size: 19px;
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);  /* was 0.5fr 0.5fr */
+  gap: 50px;
+  align-items: center;
+  padding: 40px 0;   /* container already has side padding */
+}
+/* .badges{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.badge{
+  background: #ffffff;
+  border: 1px solid #e2eaff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(35, 100, 190, 0.14);
+  transition: all 0.3s ease;
+  padding: 5px;
+  min-width: 300px;
+}
+
+.badge:hover{
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(35, 100, 190, 0.14);
+} */
+
+.badges {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #e2eaff;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgba(35, 100, 190, 0.14);
+  padding: 18px 20px;
+  text-decoration: none;
+  color: #172033;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.badge:hover,
+.badge:focus-visible {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(35, 100, 190, 0.2);
+  border-color: #2563eb;
+  outline: none;
+}
+
+.badge-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #eff4ff;
+  color: #2563eb;
+  font-size: 24px;
+}
+
+.badge-text {
+  min-width: 0;
+}
+
+.badge-text small {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.badge-text p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap:anywhere;
+}
+
+
+.contact-image {
+  display: flex;
+  justify-content: center;
+}
+
+.contact-image img {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .contact {
+    padding: 70px 6%;
+  }
+
+  .contact-container {
+    padding: 60px 6%;
+  }
+
+
+  .contact-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 20px 0;
+  }
+
+  .badges {
+    width: 100%;
+    max-width: 420px;   /* keeps cards from stretching too wide */
+    margin: 0 auto;
+    gap: 14px;
+  }
+
+  .contact-image {
+    order: -1;          /* image shows above the badges on mobile */
+  }
+
+  .contact-image img {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .badge {
+    padding: 12px 14px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .badge-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    border-radius: 12px;
+  }
+
+  .badge-text small {
+    font-size: 12px;
+  }
+
+  .badge-text p {
+    font-size: 15px;
+  }
+
+  .contact-intro .description p {
+    font-size: 16px;
+  }
+
+  .contact-intro .description br {
+    display: none;   /* the forced line break looks odd on small screens */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+}
+

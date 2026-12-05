@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  /* background: #f8fafc; */
+  color: #172033;
+  min-width: 320px;
+  background: linear-gradient(
+    110deg,
+    #f5f8ff 0%,
+    #ffffff 50%,
+    #f4f8ff 100%
+  );
+  
+}
+
+a {
+  text-decoration: none;
+}
+

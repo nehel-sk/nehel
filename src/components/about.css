@@ -1,0 +1,219 @@
+.about {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 50px;
+  padding: 80px 10%;
+  /* background: linear-gradient(
+    110deg,
+    #f5f8ff 0%,
+    #ffffff 50%,
+    #f4f8ff 100%
+  ); */
+}
+
+.about-content{
+  width: 100%;
+}
+
+.about-content .header{
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #172033;
+  margin-bottom: 28px;
+}
+
+.about-content span{
+  color: #2563eb;
+}
+
+.title{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #2563eb;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+.title span{
+  width: 55px;
+  height: 4px;
+  background: #2563eb;
+}
+
+.about-description{
+  font-size: 19px;
+  max-width: 750px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+/* Information cards */
+
+.about-cards{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.about-card{
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 22px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+}
+
+.card-icon{
+  color: #2563eb;
+  margin-bottom: 14px;
+}
+
+.about-card h3{
+  color: #172033;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.about-card p{
+  color: #64748b;
+  font-size: 15px;
+}
+
+.about-image{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+}
+
+.about-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  height: 520px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 24px;
+}
+
+/* Soft blue abstract shape */
+
+.photo-blob {
+  position: absolute;
+  width: 90%;
+  height: 80%;
+  background: #dbeafe;
+  border-radius: 55% 45% 40% 60%;
+  transform: rotate(-15deg);
+  z-index: -1;
+}
+
+/* Circular orbit */
+
+.photo-orbit {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 2px solid #bfdbfe;
+  border-radius: 50%;
+  top: 15%;
+  left: 0;
+  z-index: -1;
+}
+
+.photo-orbit::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #60a5fa;
+  border-radius: 50%;
+  top: 20%;
+  left: -7px;
+}
+
+/* Small decorative dots */
+
+.photo-dots {
+  position: absolute;
+  width: 100px;
+  height: 80px;
+  top: 0;
+  right: 0;
+  background-image: radial-gradient(
+    #bfdbfe 3px,
+    transparent 3px
+  );
+  background-size: 20px 20px;
+  z-index: -1;
+}
+
+/* Tablet screen */
+
+@media (max-width:1100px){
+  .about{
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-image{
+    grid-row: 1;
+  }
+
+  .about-image img{
+    max-width: 380px;
+    height: 420px;
+  }
+}
+
+/* Mobile Screen */
+
+@media (max-width: 600px) {
+  .about {
+    padding: 70px 6%;
+    gap: 35px;
+  }
+  .about-content h2 {
+    font-size: 38px;
+  }
+  .about-description{
+    font-size: 16px;
+  }
+
+  .about-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .about-card {
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  .card-icon {
+    width: 24px;
+    height: 24px;
+    margin: 0 auto 8px;
+  }
+
+  .about-card h3 { font-size: 17px; }
+  .about-card p  { font-size: 11px; }
+  
+  .about-image img{
+    max-width: 300px;
+    height: 350px;
+  }
+}
