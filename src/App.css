@@ -1,0 +1,9 @@
+.body{
+    background: linear-gradient(
+    110deg,
+    #f5f8ff 0%,
+    #ffffff 50%,
+    #f4f8ff 100%
+  );
+}
+

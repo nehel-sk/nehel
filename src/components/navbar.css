@@ -1,0 +1,182 @@
+
+.nav-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  padding: 0 16px;
+  box-sizing: border-box;
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+
+.nav-container.nav-hidden {
+  /* -100% moves it its own height; the extra covers top: 12px + the shadow */
+  transform: translateY(calc(-100% - 24px));
+}
+
+.navbar {
+  position: relative;
+  width: 100%;
+  max-width: 1410px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  margin-top: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  box-shadow: 0 5px 20px rgba(35, 100, 190, 0.1);
+  box-sizing: border-box;
+}
+
+.nav-logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #172033;
+  text-decoration: none;
+}
+
+.nav-logo span {
+  color: #2563eb;
+}
+
+/* Desktop links (the Let's Talk button lives here too) */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #64748b;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #2563eb;
+}
+
+.nav-links .nav-contact {
+  margin-left: 16px;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 11px 22px;
+  border-radius: 20px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.nav-links .nav-contact:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.nav-links a:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Hamburger: hidden on desktop */
+.nav-toggle {
+  display: none;
+  background: #eff4ff;
+  color: #172033;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-container,
+  .nav-links,
+  .nav-links a {
+    transition: none;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 22px;
+  }
+
+  .nav-links .nav-contact {
+    margin-left: 6px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 12px 14px 12px 24px;
+    border-radius: 28px;
+  }
+
+  .nav-logo {
+    font-size: 24px;
+  }
+
+  .nav-toggle {
+    display: grid;
+  }
+
+  /* Dropdown panel under the navbar */
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    box-shadow: 0 12px 28px rgba(35, 100, 190, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .navbar.open .nav-links {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+
+  .nav-links a:hover {
+    background: #eff4ff;
+  }
+
+  .nav-links .nav-contact {
+    margin: 8px 0 0;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links,
+  .nav-links a {
+    transition: none;
+  }
+}
